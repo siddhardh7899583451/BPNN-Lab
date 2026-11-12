@@ -1,3 +1,12 @@
+---
+title: BPNN Lab
+emoji: ⚡
+colorFrom: indigo
+colorTo: blue
+sdk: static
+pinned: false
+---
+
 # ⚡ BPNN-Lab — Pure JavaScript Backpropagation Neural Network
 
 **100% client-side** Feedforward + Backpropagation Neural Network laboratory.  
@@ -65,7 +74,7 @@ BPNN-Lab/
 **Forward**
 ```
 Z¹ = X·W¹ + b¹
-A¹ = f(Z¹)          # sigmoid | tanh | relu
+A¹ = f(Z¹)         # sigmoid | tanh | relu
 Z² = A¹·W² + b²
 ŷ  = σ(Z²)
 ```
