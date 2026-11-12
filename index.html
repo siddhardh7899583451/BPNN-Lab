@@ -1,0 +1,309 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>BPNN-Lab — Pure JS Backpropagation Neural Network</title>
+  <meta name="description" content="Interactive browser-based Feedforward & Backpropagation Neural Network laboratory. Pure JavaScript, transparent math." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="css/style.css" />
+</head>
+<body>
+  <header class="header">
+    <div class="logo">
+      <div class="logo-icon">⚡</div>
+      <div>
+        <h1>BPNN-Lab</h1>
+        <span>Pure JS Feedforward + Backpropagation Studio</span>
+      </div>
+    </div>
+    <div class="badge">100% Client-Side · No Backend</div>
+  </header>
+
+  <nav class="tabs">
+    <button class="tab-btn active" data-tab="tab-step">🎓 Math Inspector</button>
+    <button class="tab-btn" data-tab="tab-xor">🔲 XOR Solver</button>
+    <button class="tab-btn" data-tab="tab-data">📈 Dataset Trainer</button>
+    <button class="tab-btn" data-tab="tab-math">📖 Formulas</button>
+  </nav>
+
+  <main class="main">
+    <!-- ==================== TAB 1: MATH INSPECTOR ==================== -->
+    <section id="tab-step" class="tab-panel active">
+      <div class="panel-header">
+        <h2>🎓 Step-by-Step Math Inspector</h2>
+        <p>
+          Trace one complete forward pass, loss computation, chain-rule backpropagation,
+          and gradient update on a single sample. Perfect for verifying pen-and-paper calculations.
+        </p>
+      </div>
+
+      <div class="grid-2">
+        <div class="card">
+          <h3>⚙️ Parameters</h3>
+          <div class="form-group">
+            <label>Input x₁</label>
+            <input type="number" id="step-x1" class="number-input" value="1.0" step="0.1" />
+          </div>
+          <div class="form-group">
+            <label>Input x₂</label>
+            <input type="number" id="step-x2" class="number-input" value="0.0" step="0.1" />
+          </div>
+          <div class="form-group">
+            <label>Target y</label>
+            <select id="step-y" class="select-input">
+              <option value="1" selected>1 (Positive)</option>
+              <option value="0">0 (Negative)</option>
+            </select>
+          </div>
+          <div class="form-group">
+            <label>Hidden Neurons</label>
+            <select id="step-hidden" class="select-input">
+              <option value="2" selected>2</option>
+              <option value="3">3</option>
+              <option value="4">4</option>
+            </select>
+          </div>
+          <div class="form-group">
+            <label>Hidden Activation</label>
+            <select id="step-act" class="select-input">
+              <option value="sigmoid">Sigmoid</option>
+              <option value="tanh" selected>Tanh</option>
+              <option value="relu">ReLU</option>
+            </select>
+          </div>
+          <div class="form-group">
+            <label>Learning Rate η</label>
+            <div class="range-row">
+              <input type="range" id="step-lr" min="0.01" max="1" step="0.01" value="0.5" />
+              <span class="range-val" id="step-lr-val">0.5</span>
+            </div>
+          </div>
+          <button class="btn btn-primary btn-block" id="btn-run-step">▶ Run Forward + Backprop</button>
+        </div>
+
+        <div class="card">
+          <h3>📊 Computation Trace</h3>
+          <div id="trace-results">
+            <p class="text-muted text-sm">Click “Run” to see the full mathematical trace.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== TAB 2: XOR ==================== -->
+    <section id="tab-xor" class="tab-panel">
+      <div class="panel-header">
+        <h2>🔲 Famous XOR Logic Solver</h2>
+        <p>
+          The classic non-linear problem that single-layer perceptrons cannot solve (Minsky & Papert, 1969).
+          Watch a multi-layer network learn the XOR decision boundary.
+        </p>
+      </div>
+
+      <div class="grid-2">
+        <div class="card">
+          <h3>⚙️ Training Config</h3>
+          <div class="form-group">
+            <label>Hidden Neurons</label>
+            <select id="xor-hidden" class="select-input">
+              <option value="2">2</option>
+              <option value="4" selected>4</option>
+              <option value="8">8</option>
+            </select>
+          </div>
+          <div class="form-group">
+            <label>Activation</label>
+            <select id="xor-act" class="select-input">
+              <option value="tanh" selected>Tanh</option>
+              <option value="sigmoid">Sigmoid</option>
+              <option value="relu">ReLU</option>
+            </select>
+          </div>
+          <div class="form-group">
+            <label>Epochs</label>
+            <div class="range-row">
+              <input type="range" id="xor-epochs" min="100" max="3000" step="100" value="1200" />
+              <span class="range-val" id="xor-epochs-val">1200</span>
+            </div>
+          </div>
+          <div class="form-group">
+            <label>Learning Rate η</label>
+            <div class="range-row">
+              <input type="range" id="xor-lr" min="0.05" max="1" step="0.05" value="0.5" />
+              <span class="range-val" id="xor-lr-val">0.5</span>
+            </div>
+          </div>
+          <div class="form-group">
+            <label>Momentum β</label>
+            <div class="range-row">
+              <input type="range" id="xor-mom" min="0" max="0.95" step="0.05" value="0.9" />
+              <span class="range-val" id="xor-mom-val">0.9</span>
+            </div>
+          </div>
+          <button class="btn btn-primary btn-block" id="btn-train-xor">🚀 Train on XOR</button>
+          <div class="progress-bar mt-1"><div id="xor-progress"></div></div>
+          <p class="text-sm text-muted" id="xor-status">Ready</p>
+        </div>
+
+        <div class="card">
+          <h3>📈 Results</h3>
+          <div class="metrics" id="xor-metrics"></div>
+          <table style="width:100%;font-size:0.85rem;border-collapse:collapse;margin-bottom:1rem;">
+            <thead>
+              <tr style="color:var(--text-muted);text-align:left;">
+                <th style="padding:0.3rem;">x₁</th>
+                <th>x₂</th>
+                <th>y</th>
+                <th>ŷ</th>
+                <th>Pred</th>
+              </tr>
+            </thead>
+            <tbody id="xor-table"></tbody>
+          </table>
+          <div class="canvas-wrap">
+            <canvas id="xor-loss-canvas" width="480" height="180"></canvas>
+          </div>
+          <div class="canvas-wrap mt-1">
+            <canvas id="xor-boundary-canvas" width="480" height="320"></canvas>
+          </div>
+          <p class="text-sm text-muted mt-1">Red = class 0 · Green = class 1 · Background = decision surface</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== TAB 3: DATASET ==================== -->
+    <section id="tab-data" class="tab-panel">
+      <div class="panel-header">
+        <h2>📈 Real-World Style Dataset Trainer</h2>
+        <p>
+          Train on a simulated Banknote Authentication dataset (4 wavelet features) or a 2D moons dataset.
+          All computation runs locally in your browser.
+        </p>
+      </div>
+
+      <div class="grid-2">
+        <div class="card">
+          <h3>⚙️ Config</h3>
+          <div class="form-group">
+            <label>Dataset</label>
+            <select id="data-set" class="select-input">
+              <option value="banknote" selected>Banknote Authentication (4 features)</option>
+              <option value="moons">Moons (2D)</option>
+            </select>
+          </div>
+          <div class="form-group">
+            <label>Hidden Neurons</label>
+            <select id="data-hidden" class="select-input">
+              <option value="4">4</option>
+              <option value="8" selected>8</option>
+              <option value="16">16</option>
+            </select>
+          </div>
+          <div class="form-group">
+            <label>Activation</label>
+            <select id="data-act" class="select-input">
+              <option value="relu" selected>ReLU</option>
+              <option value="tanh">Tanh</option>
+              <option value="sigmoid">Sigmoid</option>
+            </select>
+          </div>
+          <div class="form-group">
+            <label>Epochs</label>
+            <div class="range-row">
+              <input type="range" id="data-epochs" min="50" max="1500" step="50" value="400" />
+              <span class="range-val" id="data-epochs-val">400</span>
+            </div>
+          </div>
+          <div class="form-group">
+            <label>Learning Rate η</label>
+            <div class="range-row">
+              <input type="range" id="data-lr" min="0.01" max="0.5" step="0.01" value="0.1" />
+              <span class="range-val" id="data-lr-val">0.1</span>
+            </div>
+          </div>
+          <div class="form-group">
+            <label>Momentum β</label>
+            <div class="range-row">
+              <input type="range" id="data-mom" min="0" max="0.95" step="0.05" value="0.85" />
+              <span class="range-val" id="data-mom-val">0.85</span>
+            </div>
+          </div>
+          <button class="btn btn-primary btn-block" id="btn-train-data">🚀 Train Network</button>
+          <div class="progress-bar mt-1"><div id="data-progress"></div></div>
+          <p class="text-sm text-muted" id="data-status">Ready</p>
+        </div>
+
+        <div class="card">
+          <h3>📊 Metrics & Loss Curve</h3>
+          <div class="metrics" id="data-metrics"></div>
+          <div class="canvas-wrap">
+            <canvas id="data-loss-canvas" width="480" height="220"></canvas>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== TAB 4: FORMULAS ==================== -->
+    <section id="tab-math" class="tab-panel">
+      <div class="panel-header">
+        <h2>📖 Core Mathematics</h2>
+        <p>Complete analytical equations used by this network (2-layer FFNN + Backprop).</p>
+      </div>
+
+      <div class="formula-block">
+        <h4>1. Forward Pass</h4>
+        <p><strong>Hidden layer:</strong></p>
+        <p><code>Z¹ = X · W¹ + b¹</code></p>
+        <p><code>A¹ = f(Z¹)</code> &nbsp; where f ∈ {Sigmoid, Tanh, ReLU}</p>
+        <p><strong>Output layer:</strong></p>
+        <p><code>Z² = A¹ · W² + b²</code></p>
+        <p><code>ŷ = σ(Z²)</code> &nbsp; (Sigmoid for binary classification)</p>
+      </div>
+
+      <div class="formula-block">
+        <h4>2. Loss (Binary Cross-Entropy)</h4>
+        <p><code>L = −(1/m) Σ [ y·log(ŷ) + (1−y)·log(1−ŷ) ]</code></p>
+      </div>
+
+      <div class="formula-block">
+        <h4>3. Backpropagation (Chain Rule)</h4>
+        <p><strong>Output error:</strong></p>
+        <p><code>δ² = ŷ − y</code></p>
+        <p><strong>Output gradients:</strong></p>
+        <p><code>∂L/∂W² = (1/m) (A¹)ᵀ · δ²</code></p>
+        <p><code>∂L/∂b² = (1/m) Σ δ²</code></p>
+        <p><strong>Hidden error:</strong></p>
+        <p><code>δ¹ = (δ² · (W²)ᵀ) ⊙ f'(Z¹)</code></p>
+        <p><strong>Hidden gradients:</strong></p>
+        <p><code>∂L/∂W¹ = (1/m) Xᵀ · δ¹</code></p>
+        <p><code>∂L/∂b¹ = (1/m) Σ δ¹</code></p>
+      </div>
+
+      <div class="formula-block">
+        <h4>4. Parameter Update (Momentum SGD)</h4>
+        <p><code>v ← β·v − η·∇W</code></p>
+        <p><code>W ← W + v</code></p>
+        <p>Same rule applied to biases. η = learning rate, β = momentum.</p>
+      </div>
+
+      <div class="formula-block">
+        <h4>5. Activation Derivatives</h4>
+        <p><code>Sigmoid'(z) = σ(z)·(1−σ(z))</code></p>
+        <p><code>Tanh'(z) = 1 − tanh²(z)</code></p>
+        <p><code>ReLU'(z) = 1 if z > 0 else 0</code></p>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    BPNN-Lab · Pure JavaScript Neural Network Laboratory · Built for learning · Ready for GitHub & Hugging Face Spaces
+  </footer>
+
+  <script src="js/nn.js"></script>
+  <script src="js/datasets.js"></script>
+  <script src="js/app.js"></script>
+</body>
+</html>
