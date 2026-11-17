@@ -1,12 +1,3 @@
----
-title: BPNN Lab
-emoji: ⚡
-colorFrom: indigo
-colorTo: blue
-sdk: static
-pinned: false
----
-
 # ⚡ BPNN-Lab — Pure JavaScript Backpropagation Neural Network
 
 **100% client-side** Feedforward + Backpropagation Neural Network laboratory.  
