@@ -37,7 +37,7 @@ function getMoonsLike(n = 200, noise = 0.15) {
   return { X, y };
 }
 
-/** Simulated Banknote-style 4-feature data */
+/** Generated synthetic data with Banknote-style feature ranges; not the UCI dataset. */
 function getBanknoteLike(n = 300) {
   const X = [];
   const y = [];

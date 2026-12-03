@@ -16,7 +16,7 @@ Perfect for:
 |--------|-------------|
 | **🎓 Math Inspector** | Trace one full forward pass → loss → chain-rule backprop → weight update on a single sample |
 | **🔲 XOR Solver** | Solves the classic non-linear XOR problem with live loss curve + decision boundary |
-| **📈 Dataset Trainer** | Train on simulated Banknote Authentication (4 features) or Moons dataset |
+| **📈 Dataset Trainer** | Train on XOR, Moons, or generated Banknote-style synthetic data (4 features) |
 | **📖 Formulas** | Complete analytical equations used by the network |
 
 ---
@@ -52,7 +52,7 @@ BPNN-Lab/
 │   └── style.css       # Dark modern theme
 ├── js/
 │   ├── nn.js           # Pure JS FeedForwardBackpropNN class
-│   ├── datasets.js     # XOR, Moons, Banknote-like generators
+│   ├── datasets.js     # XOR, Moons, synthetic Banknote-style data generator
 │   └── app.js          # UI controllers + canvas plots
 ├── README.md
 └── .gitignore
